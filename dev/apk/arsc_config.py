@@ -1,26 +1,31 @@
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 
-from typing import List, Optional, Tuple
+from typing import List, Optional, Sequence, Tuple
 
 from apk.resource_types import ResTable_config
 from apk.utils import str_from_c
 
 
+def unpack_language_or_region(value: Sequence[int], base: str) -> str:
+    data = bytes(value)
+    if not data[0] & 0x80:
+        return str_from_c(data)
+
+    first = data[1] & 0x1F
+    second = ((data[1] & 0xE0) >> 5) | ((data[0] & 0x03) << 3)
+    third = (data[0] & 0x7C) >> 2
+
+    offset = ord(base)
+    return chr(offset + first) + chr(offset + second) + chr(offset + third)
+
+
 def get_locale_qualifier(config: ResTable_config) -> str:
-    assert not (bytes(config.language)[0] & 0x80), (
-        'Packed 3-letter language codes not implemented'
-    )
-
-    assert not (bytes(config.country)[0] & 0x80), (
-        'Packed 3-letter region codes not implemented'
-    )
-
-    language = str_from_c(config.language)
+    language = unpack_language_or_region(config.language, 'a')
     if not language:
         return ''
 
-    region = str_from_c(config.country)
+    region = unpack_language_or_region(config.country, '0')
     script = str_from_c(config.localeScript)
     variant = str_from_c(config.localeVariant)
     numbering = str_from_c(config.localeNumberingSystem)
@@ -29,7 +34,7 @@ def get_locale_qualifier(config: ResTable_config) -> str:
         'Computed script handling not implemented'
     )
 
-    if script or variant or numbering:
+    if script or variant or numbering or len(region) == 3:
         tag = ['b', language]
 
         if script:
