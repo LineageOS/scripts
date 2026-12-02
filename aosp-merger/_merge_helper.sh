@@ -105,12 +105,13 @@ if [ ! -z "${OLDTAG}" ]; then
 fi
 
 if [[ "${OPERATION}" == "merge" ]]; then
+    PREVMERGEHEAD="$(git rev-parse HEAD)"
     echo -e "\n#### Merging ${NEWTAG} into ${PROJECTPATH} ####"
     git merge --no-commit --log "${NEWTAG}" && git commit --no-edit
 
     # Check if we've actually changed anything after the merge
     # If we haven't, just abandon the branch
-    if [[ -z "$(git diff --no-ext-diff HEAD m/${os_branch})" && -z "$(git status --porcelain)" ]]; then
+    if [[ -z "$(git diff --no-ext-diff "${PREVMERGEHEAD}" HEAD)" && -z "$(git status --porcelain)" ]]; then
         echo -e "nochange\t\t${PROJECTPATH}" | tee -a "${MERGEDREPOS}"
         repo abandon "${STAGINGBRANCH}" .
         if [ -n "$PREVIOUSBRANCH" ]; then
