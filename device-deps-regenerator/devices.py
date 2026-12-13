@@ -20,6 +20,7 @@ ignorelist = [
     "gs201",
     "kernels",
     "laguna",
+    "mt6878-device-modules",
     "muzel",
     "pantah",
     "qcs8550-ack",
