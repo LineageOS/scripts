@@ -5,8 +5,8 @@
 
 set -e
 
-chromium_version="159.0.8154.80"
-chromium_code="8154080"
+chromium_version="160.0.8195.35"
+chromium_code="8195035"
 ccache=0
 clean=0
 gsync=0
