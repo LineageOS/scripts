@@ -9,9 +9,10 @@ from utils.utils import split_normalize_text
 
 
 def split_rules(lines: List[str]):
-    open_set = set(['{', '(', '`'])
-    close_set = set(['}', ')', "'"])
+    open_set = set(['{', '('])
+    close_set = set(['}', ')'])
     level = 0
+    quote_level = 0
     block = ''
 
     pending_macro_end = False
@@ -19,11 +20,6 @@ def split_rules(lines: List[str]):
         assert '#' not in line
 
         for c in line:
-            if c in open_set:
-                level += 1
-            elif c in close_set:
-                level -= 1
-
             # Previous macro ended with ) and this is not an ending char, start a new block
             if pending_macro_end and c != ';':
                 pending_macro_end = False
@@ -32,6 +28,22 @@ def split_rules(lines: List[str]):
                 block = ''
 
             block += c
+
+            # m4 quotes can contain unbalanced braces, parentheses or semicolons
+            if c == '`':
+                quote_level += 1
+                continue
+            if c == "'":
+                if quote_level > 0:
+                    quote_level -= 1
+                continue
+            if quote_level > 0:
+                continue
+
+            if c in open_set:
+                level += 1
+            elif c in close_set:
+                level -= 1
 
             is_macro_end = level == 0 and c == ')'
             is_rule_end = level == 0 and c == ';'
