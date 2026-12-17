@@ -267,7 +267,13 @@ def parse_dump_policy_variables(
     variables['target_recovery'] = is_recovery_str
 
     # BOARD_API_LEVEL
-    variables['target_board_api_level'] = version
+    board_api_level = find_build_prop(
+        vendor_build_prop_path,
+        'ro.board.api_level',
+    )
+    variables['target_board_api_level'] = (
+        board_api_level if board_api_level is not None else version
+    )
 
     # TARGET_BUILD_VARIANT
     variables['target_build_variant'] = build_type
