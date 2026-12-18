@@ -82,6 +82,7 @@ def get_needed_build_flags(flagging_bp_path: Path) -> FrozenSet[str]:
 SDK_BOARD_API_LEVELS = {
     35: '202404',
     36: '202504',
+    37: '202604',
 }
 
 
