@@ -33,6 +33,7 @@ PRODUCT_CERTIFICATE_OVERRIDES := \
     com.android.hardware.dumpstate:com.android.hardware.dumpstate.certificate.override \
     com.android.hardware.gatekeeper.nonsecure:com.android.hardware.gatekeeper.nonsecure.certificate.override \
     com.android.hardware.neuralnetworks:com.android.hardware.neuralnetworks.certificate.override \
+    com.android.hardware.nfc:com.android.hardware.nfc.certificate.override \
     com.android.hardware.power:com.android.hardware.power.certificate.override \
     com.android.hardware.rebootescrow:com.android.hardware.rebootescrow.certificate.override \
     com.android.hardware.thermal:com.android.hardware.thermal.certificate.override \
@@ -77,6 +78,7 @@ PRODUCT_CERTIFICATE_OVERRIDES := \
     com.android.wifi:com.android.wifi.certificate.override \
     com.android.wifi.dialog:com.android.wifi.dialog.certificate.override \
     com.android.wifi.resources:com.android.wifi.resources.certificate.override \
+    com.google.emulated.camera.provider.hal:com.google.emulated.camera.provider.hal.certificate.override \
     com.google.pixel.vibrator.hal:com.google.pixel.vibrator.hal.certificate.override \
     com.qorvo.uwb:com.qorvo.uwb.certificate.override
 
