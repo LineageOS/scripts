@@ -79,14 +79,23 @@ def get_needed_build_flags(flagging_bp_path: Path) -> FrozenSet[str]:
     return frozenset(flags)
 
 
-def sdk_value_to_version(sdk_value: str):
-    # TODO: find the proper value
-    if sdk_value == '36':
-        return '202504'
-    elif sdk_value == '35':
-        return '202404'
+SDK_BOARD_API_LEVELS = {
+    35: '202404',
+    36: '202504',
+}
 
-    return f'{sdk_value}.0'
+
+def sdk_value_to_version(sdk_value: str):
+    sdk = int(sdk_value)
+
+    if sdk <= 34:
+        return f'{sdk}.0'
+
+    version = SDK_BOARD_API_LEVELS.get(sdk)
+    if version is None:
+        raise ValueError(f'Unknown board API level for SDK {sdk}')
+
+    return version
 
 
 def read_build_flags_data(build_flags_path: Path):
