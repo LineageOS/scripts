@@ -362,6 +362,7 @@ declare -a remove_resource_names=(
   android:config_ambientContextPackageNameExtraKey
   android:config_appFunctionDeviceSettingsPackages
   android:config_appInteractionDeviceAssistancePackages
+  android:config_appLockHelpLink
   android:config_appsAuthorizedForSharedAccounts
   android:config_assistLongPressHomeEnabledDefault
   android:config_assistTouchGestureEnabledDefault
@@ -372,6 +373,7 @@ declare -a remove_resource_names=(
   android:config_biometricNotificationFrrThreshold
   android:config_bodyFontFamily
   android:config_bodyFontFamilyMedium
+  android:config_brightnessCappingAccessPackage
   android:config_bugReportHandlerEnabled
   android:config_buttonTextAllCaps
   android:config_clockFontFamily
@@ -401,6 +403,7 @@ declare -a remove_resource_names=(
   android:config_defaultDockManagerPackageName
   android:config_defaultFieldClassificationService
   android:config_defaultFirstUserRestrictions
+  android:config_defaultGatewayInferenceService
   android:config_defaultListenerAccessPackages
   android:config_defaultModuleMetadataProvider
   android:config_defaultMusicRecognitionService
@@ -436,6 +439,7 @@ declare -a remove_resource_names=(
   android:config_devicePolicyManagementUpdater
   android:config_deviceProvisioningPackage
   android:config_disabledUntilUsedPreinstalledImes
+  android:config_doesAgentTaskFeatureSupportLaunching
   android:config_doubleTapPowerGestureMode
   android:config_dreamsDefaultComponent
   android:config_dynamicInstrumentationEventConsumer
@@ -496,6 +500,7 @@ declare -a remove_resource_names=(
   android:config_progress_background_tint.xml
   android:config_rawContactsEligibleDefaultAccountTypes
   android:config_recentsComponentName
+  android:config_registeredAppStoreHelpUrl
   android:config_repairModeSupported
   android:config_restoreHealthConnectDataAndSettingsKnownSigners
   android:config_retailDemoPackage
@@ -506,6 +511,7 @@ declare -a remove_resource_names=(
   android:config_servicesExtensionPackage
   android:config_setContactsDefaultAccountKnownSigners
   android:config_settingsHelpLinksEnabled
+  android:config_setupWizardAssistiveOptionsActivity
   android:config_sharedConnectivityServiceIntentAction
   android:config_sharedConnectivityServicePackage
   android:config_shortPressOnPowerBehavior
@@ -535,6 +541,7 @@ declare -a remove_resource_names=(
   android:config_systemSpeechRecognizer
   android:config_systemSupervision
   android:config_systemWellbeing
+  android:config_testOnly_smallIconPreferredForPromotedNotificationApps
   android:config_tether_usb_regexs
   android:config_tether_wifi_regexs
   android:config_trustedAccessibilityServices
@@ -660,6 +667,7 @@ declare -a remove_resource_names=(
   com.android.settings:limited_vision_button_toggle_margin_top
   com.android.settings:link_locale_picker_footer_learn_more
   com.android.settings:location_settings_footer_learn_more_link
+  com.android.settings:lockscreen_bypass_summary
   com.android.settings:lottie_animation_view_margin_top
   com.android.settings:peak_refresh_rate_summary
   com.android.settings:regional_pref_footer_learn_more_link
@@ -691,6 +699,7 @@ declare -a remove_resource_names=(
   com.android.systemui:ambientcue_first_time_edu_text
   com.android.systemui:assistant_color
   com.android.systemui:assistant_utterance
+  com.android.systemui:config_autofillRemoteAppOriginPackage
   com.android.systemui:config_avatar_picker_package
   com.android.systemui:config_controlsPreferredPackages
   com.android.systemui:config_hspa_data_distinguishable
