@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+- id: sepolicy-contexts-format
+  name: sepolicy contexts format
+  description: Sort and align SELinux *_contexts files
+  entry: sepolicy-contexts/check-sepolicy-contexts.py
+  language: script
+  files: (^|/)sepolicy/.*_contexts$
