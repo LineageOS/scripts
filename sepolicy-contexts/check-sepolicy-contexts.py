@@ -45,7 +45,9 @@ def get_sort_key(key: str) -> str:
     return key
 
 
-def format_entries(lines, is_genfs: bool, sort_only: bool = False):
+def format_entries(
+    lines, is_genfs: bool, sort_only: bool = False, single_space: bool = False
+):
     if sort_only:
         return sorted(
             lines,
@@ -67,6 +69,12 @@ def format_entries(lines, is_genfs: bool, sort_only: bool = False):
         )
     )
 
+    if single_space:
+        return [
+            f'{key} {context}{eol}'
+            for _, key, context, eol in parsed
+        ]
+
     width = max(len(entry[1]) for entry in parsed) + 4
     return [
         f'{key}{" " * (width - len(key))}{context}{eol}'
@@ -82,12 +90,16 @@ def format_file(path: Path, check: bool) -> bool:
 
     output = []
     block = []
+    section = ''
 
     def flush_block():
         nonlocal block
         if not block:
             return True
-        formatted = format_entries(block, is_genfs, sort_only)
+        single_space = is_genfs and bool(re.match(r'Wakeup\b', section))
+        formatted = format_entries(
+            block, is_genfs, sort_only, single_space
+        )
         if formatted is None:
             print(f'{path}: unable to parse sepolicy contexts entry')
             return False
@@ -101,6 +113,9 @@ def format_file(path: Path, check: bool) -> bool:
         else:
             if not flush_block():
                 return False
+            stripped = line.lstrip()
+            if stripped.startswith('#'):
+                section = stripped[1:].strip()
             output.append(line)
 
     if not flush_block():
