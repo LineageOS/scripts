@@ -37,6 +37,14 @@ def parse_entry(line: str, is_genfs: bool):
     return key, context, eol
 
 
+def get_sort_key(key: str) -> str:
+    # Sort regex paths like /(odm|vendor/odm)/... by the text after the
+    # first parenthesis instead of the parenthesis itself.
+    if key.startswith('/('):
+        return '/' + key[2:]
+    return key
+
+
 def format_entries(lines, is_genfs: bool, sort_only: bool = False):
     if sort_only:
         return sorted(
@@ -53,7 +61,11 @@ def format_entries(lines, is_genfs: bool, sort_only: bool = False):
             return None
         parsed.append((line, *entry))
 
-    parsed.sort(key=cmp_to_key(lambda a, b: strcoll(a[1], b[1])))
+    parsed.sort(
+        key=cmp_to_key(
+            lambda a, b: strcoll(get_sort_key(a[1]), get_sort_key(b[1]))
+        )
+    )
 
     width = max(len(entry[1]) for entry in parsed) + 4
     return [
