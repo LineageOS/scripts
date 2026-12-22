@@ -37,7 +37,15 @@ def parse_entry(line: str, is_genfs: bool):
     return key, context, eol
 
 
-def format_entries(lines, is_genfs: bool):
+def format_entries(lines, is_genfs: bool, sort_only: bool = False):
+    if sort_only:
+        return sorted(
+            lines,
+            key=cmp_to_key(
+                lambda a, b: strcoll(a.rstrip('\r\n'), b.rstrip('\r\n'))
+            ),
+        )
+
     parsed = []
     for line in lines:
         entry = parse_entry(line, is_genfs)
@@ -58,6 +66,7 @@ def format_file(path: Path, check: bool) -> bool:
     original = path.read_text(encoding='utf-8')
     lines = original.splitlines(keepends=True)
     is_genfs = path.name == 'genfs_contexts'
+    sort_only = path.name == 'seapp_contexts'
 
     output = []
     block = []
@@ -66,7 +75,7 @@ def format_file(path: Path, check: bool) -> bool:
         nonlocal block
         if not block:
             return True
-        formatted = format_entries(block, is_genfs)
+        formatted = format_entries(block, is_genfs, sort_only)
         if formatted is None:
             print(f'{path}: unable to parse sepolicy contexts entry')
             return False
