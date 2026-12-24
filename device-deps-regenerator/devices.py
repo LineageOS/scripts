@@ -18,6 +18,7 @@ ignorelist = [
     "gs-common",
     "gs101",
     "gs201",
+    "handheld",
     "kernels",
     "laguna",
     "mt6878-device-modules",
