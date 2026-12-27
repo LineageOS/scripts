@@ -406,7 +406,6 @@ declare -a remove_resource_names=(
   android:config_defaultGatewayInferenceService
   android:config_defaultListenerAccessPackages
   android:config_defaultModuleMetadataProvider
-  android:config_defaultMusicRecognitionService
   android:config_defaultNearbyFastPairSettingsDevicesComponent
   android:config_defaultNearbySharingComponent
   android:config_defaultNetworkRecommendationProviderPackage
@@ -428,7 +427,6 @@ declare -a remove_resource_names=(
   android:config_defaultSms
   android:config_defaultSupervisionProfileOwnerComponent
   android:config_defaultTextClassifierPackage
-  android:config_defaultTranslationService
   android:config_defaultVoiceAccessService
   android:config_defaultWallet
   android:config_defaultWallpaperEffectsGenerationService
