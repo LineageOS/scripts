@@ -882,7 +882,13 @@ def write_resources(
         elif is_by_rel_path_xml_resources(resources):
             sorted_resources = sorted(
                 resources,
-                key=lambda r: (r.index == -1, r.res_dir, r.index, r.name),
+                key=lambda r: (
+                    r.index == -1,
+                    r.res_dir,
+                    r.index,
+                    r.name,
+                    r.product,
+                ),
             )
 
             write_xml_resources(
