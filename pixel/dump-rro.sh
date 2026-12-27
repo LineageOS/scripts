@@ -34,7 +34,7 @@ readonly work_dir="${WORK_DIR:-/tmp/pixel}"
 source "${vars_path}/pixels"
 source "${vars_path}/common"
 
-export vars_path work_dir build_id image_sha256 image_url
+export vars_path work_dir top build_id image_sha256 image_url
 
 ## HELP MESSAGE (USAGE INFO)
 # TODO
