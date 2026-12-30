@@ -59,6 +59,10 @@ decompile_cil() {
       --current \
       --dump "${factory_dir}" \
       --extra-macros hardware/google/pixel-sepolicy/common/vendor \
+      --cleanup-rules device/lineage/sepolicy/common/dynamic \
+      --cleanup-rules device/lineage/sepolicy/common/private \
+      --cleanup-rules device/lineage/sepolicy/common/public \
+      --cleanup-rules device/lineage/sepolicy/common/vendor \
       --cleanup-rules hardware/google/pixel-sepolicy/ignored/product \
       --cleanup-rules hardware/google/pixel-sepolicy/ignored/system_ext \
       --cleanup-rules hardware/google/pixel-sepolicy/ignored/vendor \
